@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/booking/add}" th:object="${bookingDto}" method="post">
+    <div>
+        <label>Họ tên:</label>
+        <input type="text" th:field="*{patientName}"/>
+        <p style="color: red" th:if="${#fields.hasErrors('patientName')}" th:errors="*{patientName}"></p>
+    </div>
+
+    <div>
+        <label>Tuổi:</label>
+        <input type="number" th:field="*{age}"/>
+        <p style="color: red" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></p>
+    </div>
+
+    <div>
+        <label>Mã khoa:</label>
+        <input type="text" th:field="*{departmentCode}"/>
+        <p style="color: red" th:if="${#fields.hasErrors('departmentCode')}" th:errors="*{departmentCode}"></p>
+    </div>
+
+    <button type="submit">Đặt lịch khám</button>
+</form>
+</body>
+</html>
